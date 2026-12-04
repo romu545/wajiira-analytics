@@ -83,6 +83,25 @@
   .cta-banner p{color:rgba(255,255,255,0.5);font-size:1rem;max-width:440px;margin:0 auto 2rem;position:relative;}
   @media(max-width:900px){.mv-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}.method-grid{grid-template-columns:1fr 1fr;}.method-grid::before{display:none;}}
   @media(max-width:500px){.method-grid{grid-template-columns:1fr;}}
+  /* ── MENÚ CELULAR ── */
+  .nav-toggle { display:none; background:none; border:0; padding:10px; margin-right:-10px; cursor:pointer; color:var(--navy, #1a2744); }
+  .nav-toggle svg { display:block; }
+  .nav-toggle .ico-cerrar, nav.abierto .nav-toggle .ico-menu { display:none; }
+  nav.abierto .nav-toggle .ico-cerrar { display:block; }
+  @media(max-width:600px){
+    .nav-toggle { display:block; }
+    nav.abierto .nav-links {
+      display:flex; flex-direction:column; align-items:stretch; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:#f9f8f5;
+      border-bottom:1px solid rgba(26,39,68,0.1); box-shadow:0 18px 30px rgba(15,24,32,0.08);
+      padding:.5rem 5% 1.2rem;
+    }
+    nav.abierto .nav-links li { border-bottom:1px solid rgba(26,39,68,0.07); }
+    nav.abierto .nav-links li:last-child { border-bottom:0; padding-top:1rem; }
+    nav.abierto .nav-links a { display:block; padding:1rem 0; font-size:1.05rem; opacity:.85; }
+    nav.abierto .nav-links a.nav-cta { text-align:center; padding:.9rem 1.4rem; }
+  }
 </style>
 </head>
 <body>
@@ -90,14 +109,33 @@
   <a class="nav-brand" href="index.html">
     <img src="img/logo.webp" alt="Wajiira Analytics" width="172" height="92" style="height:92px;width:auto;">
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="menu">
     <li><a href="index.html#servicios">Servicios</a></li>
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="index.html#proceso">Proceso</a></li>
     <li><a href="circulo-de-cuidado/">Círculo de cuidado</a></li>
     <li><a href="contacto.html" class="nav-cta">Contáctanos</a></li>
   </ul>
+  <button class="nav-toggle" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
+    <svg class="ico-menu" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="ico-cerrar" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
 </nav>
+<script>
+(function () {
+  var nav = document.querySelector('nav'), boton = nav.querySelector('.nav-toggle');
+  function poner(abierto) {
+    nav.classList.toggle('abierto', abierto);
+    boton.setAttribute('aria-expanded', abierto);
+    boton.setAttribute('aria-label', abierto ? 'Cerrar el menú' : 'Abrir el menú');
+  }
+  boton.addEventListener('click', function () { poner(!nav.classList.contains('abierto')); });
+  nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { poner(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') poner(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) poner(false); });
+})();
+</script>
+
 
 <section class="page-hero">
   <div class="page-hero-content">
