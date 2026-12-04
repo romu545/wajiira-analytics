@@ -2,584 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-  <link rel="apple-touch-icon" href="img/icono.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wajiira Analytics — Inteligencia de Datos y Automatización</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wajiira Analytics — Datos y automatización para tu negocio</title>
+<meta name="description" content="Tableros, automatizaciones, aplicaciones a la medida y análisis de datos para negocios y entidades. Desde Fonseca, La Guajira, para toda Colombia.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #1a2744;
-    --navy-dark: #0f1820;
-    --teal: #2ab3a3;
-    --teal-light: #3ecfbf;
-    --orange: #c87c2a;
-    --orange-light: #e09040;
-    --cream: #f7f5f1;
-    --light: #e8e6e1;
-    --muted: #7a8099;
-    --bg: #f9f8f5;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    font-family:'Jost', sans-serif;
-    background:var(--bg);
-    color:var(--navy);
-    overflow-x:hidden;
-    font-size:18px;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:0 5%; height:104px;
-    background:rgba(249,248,245,0.93);
-    backdrop-filter:blur(18px);
-    border-bottom:1px solid rgba(26,39,68,0.07);
-  }
-  .nav-brand {
-    display:flex; align-items:center; gap:13px;
-    text-decoration:none;
-  }
-  .nav-brand-text {
-    display:flex; flex-direction:column; line-height:1;
-  }
-  .nav-brand-name {
-    font-family:'Cinzel', serif;
-    font-weight:700; font-size:1.15rem;
-    letter-spacing:0.1em; color:var(--navy);
-    text-transform:uppercase;
-  }
-  .nav-brand-sub {
-    font-family:'Jost', sans-serif;
-    font-weight:500; font-size:0.6rem;
-    letter-spacing:0.22em; text-transform:uppercase;
-    color:var(--teal); margin-top:4px;
-  }
-  .nav-links {
-    display:flex; gap:2.2rem; list-style:none; align-items:center;
-  }
-  .nav-links a {
-    text-decoration:none; color:var(--navy);
-    font-size:0.95rem; font-weight:400;
-    letter-spacing:0.04em; opacity:0.6;
-    transition:opacity .2s;
-  }
-  .nav-links a:hover { opacity:1; }
-  .nav-cta {
-    background:var(--navy) !important; color:#fff !important;
-    opacity:1 !important; padding:.55rem 1.4rem;
-    border-radius:3px; font-weight:500 !important;
-    letter-spacing:0.07em !important;
-    transition:background .2s !important;
-  }
-  .nav-cta:hover { background:var(--teal) !important; }
-
-  /* ── HERO ── */
-  .hero {
-    min-height:100vh;
-    display:grid; grid-template-columns:1fr 1fr;
-    align-items:center; gap:4rem;
-    padding:0 5%; padding-top:104px;
-    position:relative; overflow:hidden;
-  }
-  .bg-blob {
-    position:absolute; z-index:0; border-radius:50%;
-    filter:blur(90px); pointer-events:none;
-  }
-  .blob1 { width:520px; height:520px; background:rgba(42,179,163,.07); right:-100px; top:0; }
-  .blob2 { width:380px; height:380px; background:rgba(200,124,42,.06); left:-80px; bottom:5%; }
-
-  .hero-left { position:relative; z-index:1; }
-  .hero-eyebrow {
-    font-size:0.7rem; font-weight:600;
-    letter-spacing:0.22em; text-transform:uppercase;
-    color:var(--teal);
-    display:flex; align-items:center; gap:.6rem;
-    margin-bottom:1.6rem;
-    animation:fadeUp .6s ease both;
-  }
-  .hero-eyebrow::before {
-    content:''; width:26px; height:1.5px; background:var(--teal);
-  }
-  h1 {
-    font-family:'Raleway', sans-serif;
-    font-size:clamp(2.6rem, 4.5vw, 4.2rem);
-    font-weight:800; line-height:1.1;
-    letter-spacing:-0.01em; color:var(--navy-dark);
-    animation:fadeUp .6s .12s ease both;
-  }
-  h1 em { font-style:italic; color:var(--orange); font-weight:700; }
-
-  .hero-body {
-    font-size:1.15rem; line-height:1.85;
-    color:var(--navy); opacity:0.82;
-    font-weight:400; max-width:450px;
-    margin-top:1.5rem;
-    animation:fadeUp .6s .24s ease both;
-  }
-  .hero-actions {
-    display:flex; gap:.8rem; margin-top:2.2rem; flex-wrap:wrap;
-    animation:fadeUp .6s .36s ease both;
-  }
-  .btn-solid {
-    background:var(--navy); color:#fff;
-    padding:.78rem 1.8rem; border-radius:3px;
-    font-size:.82rem; font-weight:600;
-    letter-spacing:0.08em; text-transform:uppercase;
-    text-decoration:none;
-    display:inline-flex; align-items:center; gap:.5rem;
-    transition:background .2s, transform .15s;
-    border:none; cursor:pointer;
-  }
-  .btn-solid:hover { background:var(--teal); transform:translateY(-2px); }
-  .btn-solid svg { transition:transform .2s; }
-  .btn-solid:hover svg { transform:translateX(3px); }
-  .btn-ghost {
-    background:transparent; color:var(--navy);
-    padding:.78rem 1.8rem; border-radius:3px;
-    font-size:.82rem; font-weight:500;
-    letter-spacing:0.08em; text-transform:uppercase;
-    text-decoration:none;
-    border:1.5px solid rgba(26,39,68,0.2);
-    transition:border-color .2s, color .2s;
-  }
-  .btn-ghost:hover { border-color:var(--teal); color:var(--teal); }
-
-  .hero-stats {
-    display:flex; gap:2.5rem; margin-top:3rem;
-    border-top:1px solid rgba(26,39,68,0.1);
-    padding-top:2rem;
-    animation:fadeUp .6s .48s ease both;
-    flex-wrap:wrap;
-  }
-  .stat-val {
-    font-family:'Raleway', sans-serif;
-    font-size:2.2rem; font-weight:800; color:var(--navy-dark);
-    letter-spacing:-0.02em;
-  }
-  .stat-val span { color:var(--orange); }
-  .stat-lbl {
-    font-size:0.7rem; letter-spacing:0.1em;
-    text-transform:uppercase; color:var(--muted);
-    margin-top:4px; font-weight:400;
-  }
-
-  /* Hero right visual */
-  .hero-right {
-    position:relative; z-index:1;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .hero-visual {
-    width:100%; max-width:460px; aspect-ratio:1/1; position:relative;
-  }
-  .vis-ring {
-    position:absolute; inset:0; border-radius:50%;
-    border:1px solid rgba(42,179,163,0.15);
-    animation:spin 28s linear infinite;
-  }
-  .vis-ring2 {
-    position:absolute; inset:10%; border-radius:50%;
-    border:1px dashed rgba(200,124,42,0.18);
-    animation:spin 18s linear infinite reverse;
-  }
-  .vis-center {
-    position:absolute; inset:15%; border-radius:50%;
-    background:radial-gradient(circle at 40% 40%, rgba(42,179,163,.15), rgba(200,124,42,.08), transparent 70%);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .vis-center img { animation:floatY 5s ease-in-out infinite; }
-  .vis-dot {
-    position:absolute; width:10px; height:10px; border-radius:50%;
-    border:2px solid var(--bg);
-  }
-  .vd1 { background:var(--teal); top:20%; right:20%; animation:floatY 4s ease-in-out infinite; }
-  .vd2 { background:var(--orange); bottom:22%; left:18%; animation:floatY 5.5s 1s ease-in-out infinite; }
-
-  /* ── SECTION BASE ── */
-  section { padding:6rem 5%; }
-  .section-label {
-    font-size:0.68rem; font-weight:700;
-    letter-spacing:0.24em; text-transform:uppercase;
-    color:var(--teal);
-    display:flex; align-items:center; gap:.55rem;
-    margin-bottom:.9rem;
-  }
-  .section-label::before { content:''; width:22px; height:1.5px; background:var(--teal); }
-  h2 {
-    font-family:'Raleway', sans-serif;
-    font-size:clamp(2rem, 3.2vw, 2.9rem);
-    font-weight:800; line-height:1.15;
-    letter-spacing:-0.01em; color:var(--navy-dark);
-    max-width:560px;
-  }
-  h2 em { font-style:italic; color:var(--orange); font-weight:700; }
-  .section-body {
-    font-size:1.1rem; line-height:1.85;
-    color:var(--navy); opacity:0.82;
-    font-weight:400; max-width:500px; margin-top:.9rem;
-  }
-
-  /* ── SERVICES ── */
-  .services { background:var(--navy-dark); }
-  .services .section-label { color:rgba(255,255,255,0.38); }
-  .services .section-label::before { background:rgba(255,255,255,0.25); }
-  .services h2 { color:#fff; max-width:100%; }
-  .services h2 em { color:var(--orange-light); }
-  .services .section-body { color:rgba(255,255,255,0.42); }
-  .services-top {
-    display:grid; grid-template-columns:1fr 1fr;
-    gap:3rem; align-items:end; margin-bottom:3.5rem;
-  }
-  .srv-grid {
-    display:grid; grid-template-columns:repeat(3,1fr);
-    gap:1px;
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.05);
-    border-radius:12px; overflow:hidden;
-  }
-  .srv-card {
-    background:var(--navy-dark);
-    padding:2.2rem 1.8rem;
-    transition:background .3s;
-    position:relative;
-  }
-  .srv-card::after {
-    content:''; position:absolute;
-    bottom:0; left:1.8rem; right:1.8rem;
-    height:2px;
-    background:linear-gradient(90deg, var(--teal), transparent);
-    opacity:0; transition:opacity .3s;
-  }
-  .srv-card:hover { background:rgba(42,179,163,.05); }
-  .srv-card:hover::after { opacity:1; }
-  .srv-ico { font-size:1.4rem; margin-bottom:1.2rem; }
-  .srv-name {
-    font-family:'Raleway', sans-serif;
-    font-size:1rem; font-weight:700;
-    color:#fff; margin-bottom:.6rem; letter-spacing:0.01em;
-  }
-  .srv-desc {
-    font-size:1rem; line-height:1.8;
-    color:rgba(255,255,255,0.72); font-weight:400;
-  }
-  .srv-chip {
-    display:inline-block; margin-top:1rem;
-    font-size:0.67rem; font-weight:600;
-    letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--teal); opacity:0.75;
-  }
-
-  /* ── ABOUT ── */
-  .about { background:var(--cream); }
-  .about-grid {
-    display:grid; grid-template-columns:1fr 1fr;
-    gap:5rem; align-items:center;
-  }
-  .about-card {
-    background:var(--navy-dark); border-radius:12px;
-    padding:2.5rem; color:#fff;
-    overflow:hidden; position:relative;
-  }
-  .about-card::before {
-    content:''; position:absolute;
-    right:-40px; top:-40px;
-    width:180px; height:180px; border-radius:50%;
-    background:rgba(42,179,163,0.12);
-  }
-  .about-card h3 {
-    font-family:'Raleway', sans-serif;
-    font-size:1.45rem; font-weight:700;
-    line-height:1.3; margin-bottom:.9rem;
-    position:relative; z-index:1;
-  }
-  .about-card p {
-    font-size:1.05rem; line-height:1.85;
-    color:rgba(255,255,255,0.78); font-weight:400;
-    position:relative; z-index:1;
-  }
-  .about-minis {
-    display:grid; grid-template-columns:1fr 1fr;
-    gap:1rem; margin-top:1rem;
-  }
-  .mini {
-    background:#fff; border-radius:10px;
-    padding:1.2rem 1rem;
-    border:1px solid var(--light);
-    transition:border-color .2s, transform .2s;
-  }
-  .mini:hover { border-color:var(--teal); transform:translateY(-3px); }
-  .mini-ico { font-size:1.1rem; margin-bottom:.5rem; }
-  .mini-lbl {
-    font-size:0.88rem; font-weight:600;
-    color:var(--navy); letter-spacing:0.02em;
-  }
-  .pillars { display:flex; flex-direction:column; gap:1.6rem; margin-top:2.2rem; }
-  .pillar { display:flex; gap:1.2rem; align-items:flex-start; }
-  .pillar-n {
-    font-size:0.66rem; font-weight:700; letter-spacing:0.12em;
-    color:var(--teal); background:rgba(42,179,163,0.12);
-    border-radius:3px; padding:.3rem .55rem;
-    flex-shrink:0; margin-top:2px;
-  }
-  .pillar-t {
-    font-family:'Raleway', sans-serif;
-    font-weight:700; font-size:0.92rem;
-    color:var(--navy-dark); margin-bottom:.3rem;
-    letter-spacing:0.01em;
-  }
-  .pillar-d {
-    font-size:1.05rem; line-height:1.75;
-    color:var(--navy); opacity:0.82; font-weight:400;
-  }
-
-  /* ── PROCESS ── */
-  .process { background:var(--bg); }
-  .steps {
-    display:grid; grid-template-columns:repeat(4,1fr);
-    gap:1.5rem; margin-top:3.5rem; position:relative;
-  }
-  .steps::before {
-    content:''; position:absolute;
-    top:22px; left:calc(12.5% + 18px); right:calc(12.5% + 18px);
-    height:1px;
-    background:linear-gradient(90deg, var(--teal), var(--orange));
-    z-index:0;
-  }
-  .step {
-    background:#fff; border:1px solid var(--light);
-    border-radius:10px; padding:1.8rem 1.5rem;
-    position:relative; z-index:1;
-    transition:border-color .2s, transform .2s, box-shadow .2s;
-  }
-  .step:hover {
-    border-color:var(--teal); transform:translateY(-4px);
-    box-shadow:0 14px 32px rgba(42,179,163,0.1);
-  }
-  .step-n {
-    font-family:'Raleway', sans-serif;
-    font-size:0.7rem; font-weight:800; letter-spacing:0.1em;
-    color:#fff; width:36px; height:36px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:1.3rem; background:var(--teal);
-    border:3px solid var(--bg); box-shadow:0 0 0 2px var(--teal);
-  }
-  .step-t {
-    font-family:'Raleway', sans-serif;
-    font-size:0.95rem; font-weight:700;
-    color:var(--navy-dark); margin-bottom:.5rem;
-  }
-  .step-d {
-    font-size:1rem; line-height:1.75;
-    color:var(--navy); opacity:0.82; font-weight:400;
-  }
-
-  /* ── TOOLS ── */
-  .tools { background:var(--light); overflow:hidden; }
-  .tools-scroll {
-    overflow:hidden; margin-top:2.5rem;
-    -webkit-mask:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .tools-track {
-    display:flex; gap:.8rem;
-    animation:scrollLeft 26s linear infinite;
-    width:max-content;
-  }
-  .tool-tag {
-    display:flex; align-items:center; gap:.45rem;
-    background:#fff; border:1px solid rgba(26,39,68,0.1);
-    border-radius:3px; padding:.5rem 1.1rem;
-    font-size:0.78rem; font-weight:500;
-    color:var(--navy); white-space:nowrap; letter-spacing:0.03em;
-  }
-  .tdot { width:5px; height:5px; border-radius:50%; background:var(--teal); flex-shrink:0; }
-
-  /* ── CTA ── */
-  .cta {
-    background:var(--navy-dark);
-    padding:7rem 5%; text-align:center;
-    position:relative; overflow:hidden;
-  }
-  .cta::before {
-    content:''; position:absolute; inset:0;
-    background:radial-gradient(ellipse 60% 70% at 50% 50%, rgba(42,179,163,0.1), transparent 70%);
-  }
-  .cta .section-label {
-    justify-content:center;
-    color:rgba(255,255,255,0.4);
-  }
-  .cta .section-label::before { background:rgba(255,255,255,0.25); }
-  .cta h2 {
-    color:#fff; max-width:620px; margin:0 auto 1.2rem;
-    font-size:clamp(2rem, 4vw, 3.2rem);
-  }
-  .cta h2 em { color:var(--orange-light); }
-  .cta p {
-    color:rgba(255,255,255,0.45);
-    font-size:1rem; line-height:1.85; font-weight:400;
-    max-width:460px; margin:0 auto 2.5rem; position:relative;
-  }
-  .cta-btns {
-    display:flex; gap:1rem; justify-content:center;
-    flex-wrap:wrap; position:relative;
-  }
-  .btn-teal {
-    background:var(--teal); color:#fff;
-    padding:.78rem 1.8rem; border-radius:3px;
-    font-size:.82rem; font-weight:600;
-    letter-spacing:0.08em; text-transform:uppercase;
-    text-decoration:none;
-    display:inline-flex; align-items:center; gap:.5rem;
-    transition:background .2s, transform .15s;
-  }
-  .btn-teal:hover { background:var(--teal-light); transform:translateY(-2px); }
-  .btn-outline-w {
-    background:transparent; color:rgba(255,255,255,0.7);
-    padding:.78rem 1.8rem; border-radius:3px;
-    font-size:.82rem; font-weight:500;
-    letter-spacing:0.08em; text-transform:uppercase;
-    text-decoration:none;
-    border:1.5px solid rgba(255,255,255,0.18);
-    transition:border-color .2s, color .2s;
-  }
-  .btn-outline-w:hover { border-color:var(--teal); color:var(--teal-light); }
-
-  .contact-row {
-    display:flex; justify-content:center;
-    gap:2rem; flex-wrap:wrap;
-    margin-top:2.5rem; position:relative;
-  }
-  .contact-item {
-    display:flex; align-items:center; gap:.55rem;
-    color:rgba(255,255,255,0.45);
-    font-size:0.82rem; letter-spacing:0.03em;
-    text-decoration:none; transition:color .2s;
-  }
-  .contact-item:hover { color:var(--teal-light); }
-  .contact-item svg { opacity:0.55; flex-shrink:0; }
-
-  /* ── FOOTER ── */
-  footer {
-    background:#060d18;
-    padding:2rem 5%;
-    display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:1.2rem;
-  }
-  .footer-brand {
-    display:flex; align-items:center; gap:12px; text-decoration:none;
-  }
-  .footer-brand-text { display:flex; flex-direction:column; line-height:1; }
-  .footer-brand-name {
-    font-family:'Cinzel', serif;
-    font-weight:700; font-size:0.95rem;
-    letter-spacing:0.1em; text-transform:uppercase; color:#fff;
-  }
-  .footer-brand-sub {
-    font-size:0.55rem; letter-spacing:0.18em;
-    text-transform:uppercase; color:var(--teal); margin-top:4px;
-  }
-  .footer-info {
-    font-size:0.76rem; color:rgba(255,255,255,0.3); line-height:1.8;
-  }
-  .footer-info a {
-    color:rgba(255,255,255,0.3); text-decoration:none;
-  }
-  .footer-info a:hover { color:var(--teal); }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity:0; transform:translateY(20px); }
-    to   { opacity:1; transform:translateY(0); }
-  }
-  @keyframes floatY {
-    0%,100% { transform:translateY(0); }
-    50%      { transform:translateY(-14px); }
-  }
-  @keyframes spin {
-    from { transform:rotate(0deg); }
-    to   { transform:rotate(360deg); }
-  }
-  @keyframes scrollLeft {
-    from { transform:translateX(0); }
-    to   { transform:translateX(-50%); }
-  }
-  .reveal {
-    opacity:1; transform:translateY(0);
-    transition:opacity .65s ease, transform .65s ease;
-  }
-  .reveal.in { opacity:1; transform:none; }
-
-  /* ── PRODUCTO ── */
-  .producto { background:#fff; padding:6rem 5%; }
-  .producto-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:4rem; align-items:center; }
-  .producto-intro { font-size:1.1rem; line-height:1.85; opacity:0.82; margin-top:1.2rem; max-width:520px; }
-  .producto-lista { list-style:none; margin-top:1.6rem; display:flex; flex-direction:column; gap:.8rem; }
-  .producto-lista li { padding-left:1.6rem; position:relative; line-height:1.6; opacity:0.88; }
-  .producto-lista li::before { content:''; position:absolute; left:0; top:.6em; width:8px; height:8px; border-radius:50%; background:var(--teal); }
-  .producto-lista li:nth-child(even)::before { background:var(--orange); }
-  .producto-lista b { color:var(--navy-dark); font-weight:600; }
-  .producto-pronto { align-self:center; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-  .producto-telefonos { display:flex; justify-content:center; gap:1.4rem; }
-  .producto-telefonos img {
-    width:min(44%, 230px); height:auto; border-radius:22px;
-    border:6px solid var(--navy-dark); box-shadow:0 24px 50px rgba(15,24,32,0.18);
-  }
-  .producto-telefonos img:last-child { margin-top:3rem; }
-  @media(max-width:900px) { .producto-grid { grid-template-columns:1fr; gap:3rem; } }
-  @media(max-width:900px) { .sectores-grid { grid-template-columns:1fr !important; } }
-
-  /* ── RESPONSIVE ── */
-  @media(max-width:900px) {
-    .hero { grid-template-columns:1fr; padding-top:100px; padding-bottom:4rem; }
-    .hero-right { display:none; }
-    .services-top { grid-template-columns:1fr; }
-    .srv-grid { grid-template-columns:1fr 1fr; }
-    .about-grid { grid-template-columns:1fr; gap:3rem; }
-    .steps { grid-template-columns:1fr 1fr; }
-    .steps::before { display:none; }
-  }
-  @media(max-width:600px) {
-    .srv-grid { grid-template-columns:1fr; }
-    .steps { grid-template-columns:1fr; }
-    .nav-links { display:none; }
-    .hero-stats { gap:1.8rem; }
-  }
-  /* ── MENÚ CELULAR ── */
-  .nav-toggle { display:none; background:none; border:0; padding:10px; margin-right:-10px; cursor:pointer; color:var(--navy, #1a2744); }
-  .nav-toggle svg { display:block; }
-  .nav-toggle .ico-cerrar, nav.abierto .nav-toggle .ico-menu { display:none; }
-  nav.abierto .nav-toggle .ico-cerrar { display:block; }
-  @media(max-width:600px){
-    .nav-toggle { display:block; }
-    nav.abierto .nav-links {
-      display:flex; flex-direction:column; align-items:stretch; gap:0;
-      position:absolute; top:100%; left:0; right:0;
-      background:#f9f8f5;
-      border-bottom:1px solid rgba(26,39,68,0.1); box-shadow:0 18px 30px rgba(15,24,32,0.08);
-      padding:.5rem 5% 1.2rem;
-    }
-    nav.abierto .nav-links li { border-bottom:1px solid rgba(26,39,68,0.07); }
-    nav.abierto .nav-links li:last-child { border-bottom:0; padding-top:1rem; }
-    nav.abierto .nav-links a { display:block; padding:1rem 0; font-size:1.05rem; opacity:.85; }
-    nav.abierto .nav-links a.nav-cta { text-align:center; padding:.9rem 1.4rem; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio.css">
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <a class="nav-brand" href="index.html">
-    <img src="img/logo.webp" alt="Wajiira Analytics" width="172" height="92" style="height:92px;width:auto;">
-  </a>
+  <a class="nav-brand" href="index.html"><img src="img/logo-menu.webp" alt="Wajiira Analytics" width="280" height="212"></a>
   <ul class="nav-links" id="menu">
     <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
     <li><a href="nosotros.html">Nosotros</a></li>
-    <li><a href="#proceso">Proceso</a></li>
-    <li><a href="circulo-de-cuidado/">Círculo de cuidado</a></li>
     <li><a href="contacto.html" class="nav-cta">Contáctanos</a></li>
   </ul>
   <button class="nav-toggle" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
@@ -587,312 +27,154 @@
     <svg class="ico-cerrar" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
 </nav>
-<script>
-(function () {
-  var nav = document.querySelector('nav'), boton = nav.querySelector('.nav-toggle');
-  function poner(abierto) {
-    nav.classList.toggle('abierto', abierto);
-    boton.setAttribute('aria-expanded', abierto);
-    boton.setAttribute('aria-label', abierto ? 'Cerrar el menú' : 'Abrir el menú');
-  }
-  boton.addEventListener('click', function () { poner(!nav.classList.contains('abierto')); });
-  nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { poner(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') poner(false); });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) poner(false); });
-})();
-</script>
 
-
-<!-- HERO -->
-<section class="hero">
-  <div class="bg-blob blob1"></div>
-  <div class="bg-blob blob2"></div>
-
-  <div class="hero-left">
-    <h1>Transforma tu negocio<br>con el poder de<br>tus <em>datos.</em></h1>
-    <p class="hero-body">
-      Consultoría especializada en inteligencia de datos y automatización para empresas que quieren tomar mejores decisiones, operar con más eficiencia y crecer con base en información real.
-    </p>
-    <div class="hero-actions">
-      <a href="#contacto" class="btn-solid">
-        Agenda tu diagnóstico
-        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-          <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <a href="#servicios" class="btn-ghost">Ver servicios</a>
-    </div>
-    </div>
-  </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="hero-visual">
-      <div class="vis-ring"></div>
-      <div class="vis-ring2"></div>
-      <div class="vis-center"><img src="img/logo.webp" alt="Wajiira Analytics" width="800" height="427" style="width:68%;height:auto;"></div>
-      <div class="vis-dot vd1"></div>
-      <div class="vis-dot vd2"></div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services" id="servicios">
-  <div class="services-top">
-    <div>
-      <div class="section-label reveal">Lo que hacemos</div>
-      <h2 class="reveal">Soluciones para <em>transformar</em> tu operación</h2>
-    </div>
-    <p class="section-body reveal">
-      Cada proyecto se diseña a medida: adaptado a tus datos, tu equipo y tus objetivos reales de negocio.
-    </p>
-  </div>
-  <div class="srv-grid reveal">
-    <div class="srv-card">
-      <div class="srv-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="4" height="18"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="13" width="4" height="8"/></svg></div>
-      <div class="srv-name">Dashboards & Business Intelligence</div>
-      <p class="srv-desc">Paneles interactivos en tiempo real que convierten datos crudos en insights accionables. Power BI, Looker Studio, Tableau.</p>
-      <span class="srv-chip">Visualización</span>
-    </div>
-    <div class="srv-card">
-      <div class="srv-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c87c2a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg></div>
-      <div class="srv-name">Automatización de Procesos</div>
-      <p class="srv-desc">Eliminamos tareas repetitivas con flujos inteligentes (Make, n8n, Zapier, RPA) para que tu equipo se enfoque en lo que importa.</p>
-      <span class="srv-chip">Eficiencia</span>
-    </div>
-    <div class="srv-card">
-      <div class="srv-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
-      <div class="srv-name">Integración de Datos</div>
-      <p class="srv-desc">Conectamos tus fuentes dispersas —CRM, ERP, hojas de cálculo, APIs— en un ecosistema centralizado, limpio y confiable.</p>
-      <span class="srv-chip">ETL & Pipelines</span>
-    </div>
-    <div class="srv-card">
-      <div class="srv-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c87c2a" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 2v6M8 2h8M7 12h.01M17 12h.01M9 16h6"/></svg></div>
-      <div class="srv-name">IA Aplicada al Negocio</div>
-      <p class="srv-desc">Modelos de predicción, clasificación y lenguaje natural para resolver problemas reales y anticipar oportunidades en tu industria.</p>
-      <span class="srv-chip">Machine Learning</span>
-    </div>
-    <div class="srv-card">
-      <div class="srv-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-      <div class="srv-name">Arquitectura de Datos</div>
-      <p class="srv-desc">Diseñamos data warehouses y modelos que escalan con tu negocio y garantizan calidad, integridad y acceso ágil a la información.</p>
-      <span class="srv-chip">Infraestructura</span>
-    </div>
-    <div class="srv-card">
-      <div class="srv-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c87c2a" stroke-width="1.8" stroke-linecap="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
-      <div class="srv-name">Analítica Avanzada</div>
-      <p class="srv-desc">Análisis estadístico, forecasting y modelado predictivo para tomar decisiones con mayor confianza y anticipar tendencias.</p>
-      <span class="srv-chip">Data Science</span>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="nosotros">
-  <div class="about-grid">
-    <div class="about-vis reveal">
-      <div class="about-card">
-        <h3>Desde La Guajira<br>para todo Colombia.</h3>
-        <p>En Wajiira Analytics creemos que cada empresa tiene el potencial de ser data-driven. Hacemos ese camino accesible, claro y rentable, sin importar el tamaño de tu negocio.</p>
-      </div>
-      <div class="about-minis">
-        <div class="mini"><div class="mini-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="mini-lbl">Enfoque en resultados</div></div>
-        <div class="mini"><div class="mini-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a2744" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="mini-lbl">Datos seguros</div></div>
-        <div class="mini"><div class="mini-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c87c2a" stroke-width="1.8" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mini-lbl">Implementación ágil</div></div>
-        <div class="mini"><div class="mini-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><path d="M17 11l-5-5-5 5M17 18l-5-5-5 5"/></svg></div><div class="mini-lbl">Soporte continuo</div></div>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="section-label">Por qué elegirnos</div>
-      <h2>Consultoría con <em>enfoque real</em> en tu negocio</h2>
-      <div class="pillars">
-        <div class="pillar">
-          <div class="pillar-n">01</div>
-          <div>
-            <div class="pillar-t">Diagnóstico sin costo</div>
-            <p class="pillar-d">Analizamos tu situación actual para identificar las oportunidades de mayor impacto antes de proponer cualquier solución.</p>
-          </div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-n">02</div>
-          <div>
-            <div class="pillar-t">Soluciones a medida</div>
-            <p class="pillar-d">No hay plantillas genéricas. Cada proyecto se diseña según tu industria, tu equipo y tus objetivos específicos.</p>
-          </div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-n">03</div>
-          <div>
-            <div class="pillar-t">Transferencia de conocimiento</div>
-            <p class="pillar-d">Te entregamos herramientas que tu equipo puede operar de forma autónoma. Capacidad interna, no dependencia externa.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="process" id="proceso">
-  <div class="section-label reveal">Metodología</div>
-  <h2 class="reveal">De los datos al <em>impacto,</em> paso a paso</h2>
-  <div class="steps">
-    <div class="step reveal">
-      <div class="step-n">01</div>
-      <div class="step-t">Diagnóstico</div>
-      <p class="step-d">Mapeamos tus fuentes de datos, procesos actuales y problemas reales. Identificamos oportunidades de mejora inmediata y prioridades estratégicas.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-n" style="background:var(--orange);box-shadow:0 0 0 2px var(--orange);">02</div>
-      <div class="step-t">Diseño de Solución</div>
-      <p class="step-d">Proponemos la arquitectura y el roadmap. Validamos contigo antes de escribir una sola línea de código.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-n">03</div>
-      <div class="step-t">Implementación</div>
-      <p class="step-d">Desarrollamos en sprints cortos con entregas visibles. Iteras y das retroalimentación en tiempo real.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-n" style="background:var(--orange);box-shadow:0 0 0 2px var(--orange);">04</div>
-      <div class="step-t">Entrega & Soporte</div>
-      <p class="step-d">Capacitamos tu equipo, documentamos todo y ofrecemos acompañamiento post-entrega para garantizar el éxito.</p>
-    </div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section class="tools">
-  <div class="section-label reveal">Tecnologías</div>
-  <h2 class="reveal">Trabajamos con las herramientas <em>líderes</em></h2>
-  <div class="tools-scroll">
-    <div class="tools-track">
-      <div class="tool-tag"><div class="tdot"></div>Power BI</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>Python</div>
-      <div class="tool-tag"><div class="tdot"></div>SQL</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>R</div>
-      <div class="tool-tag"><div class="tdot"></div>Looker Studio</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>n8n</div>
-      <div class="tool-tag"><div class="tdot"></div>Make</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>Tableau</div>
-      <div class="tool-tag"><div class="tdot"></div>FastAPI</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>OpenAI API</div>
-      <div class="tool-tag"><div class="tdot"></div>Zapier</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>Power BI</div>
-      <div class="tool-tag"><div class="tdot"></div>Python</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>SQL</div>
-      <div class="tool-tag"><div class="tdot"></div>R</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>Looker Studio</div>
-      <div class="tool-tag"><div class="tdot"></div>n8n</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>Make</div>
-      <div class="tool-tag"><div class="tdot"></div>Tableau</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>FastAPI</div>
-      <div class="tool-tag"><div class="tdot"></div>OpenAI API</div>
-      <div class="tool-tag"><div class="tdot" style="background:var(--orange)"></div>Zapier</div>
-    </div>
-  </div>
-</section>
-
-
-<!-- INDUSTRIES -->
-<section style="background:var(--cream);padding:6rem 5%;">
-  <div class="section-label reveal">Sectores que atendemos</div>
-  <h2 class="reveal">Soluciones para tu <em>industria</em></h2>
-  <p class="section-body reveal">Trabajamos con organizaciones de distintos sectores que necesitan tomar mejores decisiones basadas en datos.</p>
-
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;" class="reveal sectores-grid">
-
-    <div style="background:#fff;border:1px solid var(--light);border-radius:12px;padding:2rem;transition:border-color .2s,transform .2s;" onmouseover="this.style.borderColor='#2ab3a3';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--light)';this.style.transform='none'">
-      <div style="width:48px;height:48px;background:rgba(42,179,163,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4"/></svg>
-      </div>
-      <div style="font-family:'Raleway',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.6rem;">Sector Público</div>
-      <p style="font-size:0.92rem;line-height:1.75;color:var(--navy);opacity:0.75;font-weight:400;">Juzgados, entidades gubernamentales y organismos de control que necesitan gestionar, analizar y automatizar procesos administrativos.</p>
-    </div>
-
-    <div style="background:#fff;border:1px solid var(--light);border-radius:12px;padding:2rem;transition:border-color .2s,transform .2s;" onmouseover="this.style.borderColor='#c87c2a';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--light)';this.style.transform='none'">
-      <div style="width:48px;height:48px;background:rgba(200,124,42,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c87c2a" stroke-width="1.8" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      </div>
-      <div style="font-family:'Raleway',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.6rem;">Comercio & Retail</div>
-      <p style="font-size:0.92rem;line-height:1.75;color:var(--navy);opacity:0.75;font-weight:400;">Empresas comerciales que quieren entender mejor sus ventas, inventarios y clientes para tomar decisiones más rentables y ágiles.</p>
-    </div>
-
-    <div style="background:#fff;border:1px solid var(--light);border-radius:12px;padding:2rem;transition:border-color .2s,transform .2s;" onmouseover="this.style.borderColor='#2ab3a3';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--light)';this.style.transform='none'">
-      <div style="width:48px;height:48px;background:rgba(42,179,163,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      </div>
-      <div style="font-family:'Raleway',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.6rem;">Educación</div>
-      <p style="font-size:0.92rem;line-height:1.75;color:var(--navy);opacity:0.75;font-weight:400;">Instituciones educativas que buscan analizar indicadores académicos, automatizar reportes y mejorar la gestión de su información.</p>
-    </div>
-
-  </div>
-</section>
-<!-- PRODUCTO: CÍRCULO DE CUIDADO -->
-<section class="producto" id="circulo-de-cuidado">
-  <div class="producto-grid">
-    <div class="reveal">
-      <div class="section-label">Nuestra app</div>
-      <h2>Círculo de <em>cuidado</em></h2>
-      <p class="producto-intro">
-        Cuidar a mamá, a papá o a alguien que se recupera es más fácil cuando toda la familia está en la misma página.
-        Círculo de cuidado reúne en un solo lugar lo que hoy se pierde entre llamadas y chats.
+<main>
+  <section class="portada">
+    <div class="contenido">
+      <p class="etiqueta">Datos y automatización</p>
+      <h1>Menos trabajo manual.<br><span>Mejores decisiones.</span></h1>
+      <p class="entrada">
+        Wajiira Analytics convierte tus hojas de cálculo y tus procesos repetitivos en tableros claros, tareas que se hacen
+        solas y aplicaciones a la medida. Con inteligencia artificial en cada paso, para entregar más rápido y a un precio
+        al alcance de un negocio pequeño.
       </p>
-      <ul class="producto-lista">
-        <li><b>Citas médicas</b> con recordatorios y lo que dijo el médico.</li>
-        <li><b>Turnos</b> para saber quién cuida qué día.</li>
-        <li><b>Avisos a la familia</b>: «necesito ayuda» o «urgente», y el primero que puede responde.</li>
-        <li><b>Lo que falta y el dinero en común</b>, con cuentas claras.</li>
-        <li><b>Ficha médica protegida</b>: cifrada en el celular, ni nosotros podemos leerla.</li>
-      </ul>
-      <div class="hero-actions" style="animation:none;">
-        <a href="circulo-de-cuidado/" class="btn-solid">
-          Conocer la app
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="acciones">
+        <a href="contacto.html" class="boton boton-oscuro">Cuéntanos tu caso
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <span class="producto-pronto">Muy pronto en Google Play</span>
+        <a href="#proyectos" class="boton boton-borde">Ver proyectos</a>
+      </div>
+      <p class="datos-rapidos">
+        <span><b>Primera conversación</b> sin costo</span>
+        <span><b>Desde Fonseca</b>, La Guajira</span>
+        <span><b>Trabajo remoto</b> en toda Colombia</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion servicios" id="servicios">
+    <div class="contenido">
+      <p class="etiqueta">Servicios</p>
+      <h2>Lo que podemos hacer por tu negocio</h2>
+      <div class="rejilla-servicios">
+        <article class="servicio">
+          <div class="servicio-icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="4" height="18"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="13" width="4" height="8"/></svg></div>
+          <div>
+            <h3>Tableros e informes</h3>
+            <p>Tus ventas, inventarios o indicadores en un tablero que se actualiza solo y se entiende de un vistazo.</p>
+            <small>Power BI · Looker Studio</small>
+          </div>
+        </article>
+        <article class="servicio">
+          <div class="servicio-icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+          <div>
+            <h3>Automatización de tareas</h3>
+            <p>Lo que hoy se copia y pega a mano —consolidar archivos, armar reportes, enviar correos— pasa a hacerse solo.</p>
+            <small>Python · n8n · Make</small>
+          </div>
+        </article>
+        <article class="servicio">
+          <div class="servicio-icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <div>
+            <h3>Aplicaciones a la medida</h3>
+            <p>Apps web y de celular para tu negocio, con base de datos segura y que siguen funcionando sin internet.</p>
+            <small>React · Supabase · Android</small>
+          </div>
+        </article>
+        <article class="servicio">
+          <div class="servicio-icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <div>
+            <h3>Análisis de datos</h3>
+            <p>Limpiar, ordenar y analizar tus datos para responder preguntas concretas, con conclusiones claras y no solo gráficos.</p>
+            <small>Python · R · SQL</small>
+          </div>
+        </article>
       </div>
     </div>
-    <div class="producto-telefonos reveal" aria-hidden="true">
-      <img src="circulo-de-cuidado/img/1-hoy.webp" alt="" width="480" height="853" loading="lazy">
-      <img src="circulo-de-cuidado/img/3-citas.webp" alt="" width="480" height="853" loading="lazy">
+  </section>
+
+  <section class="seccion" id="proyectos">
+    <div class="contenido">
+      <p class="etiqueta">Proyectos</p>
+      <h2>Hecho por Wajiira Analytics</h2>
+
+      <article class="destacado">
+        <div>
+          <p class="tipo">App propia · Android</p>
+          <h3>Círculo de cuidado</h3>
+          <p>Una app para que la familia se organice cuando cuida a alguien: todo en un solo lugar, en vez de perdido entre llamadas y chats.</p>
+          <ul class="lista-puntos">
+            <li>Citas médicas, turnos, avisos y gastos compartidos.</li>
+            <li>Ficha médica cifrada en el celular: ni nosotros podemos leerla.</li>
+            <li>Funciona sin internet y se sincroniza al volver la señal.</li>
+          </ul>
+          <div class="acciones">
+            <a href="circulo-de-cuidado/" class="boton boton-oscuro">Conocer la app</a>
+          </div>
+        </div>
+        <div class="telefonos" aria-hidden="true">
+          <img src="circulo-de-cuidado/img/1-hoy.webp" alt="" width="480" height="853">
+          <img src="circulo-de-cuidado/img/3-citas.webp" alt="" width="480" height="853">
+        </div>
+      </article>
+
+      <div class="rejilla-proyectos">
+        <article class="proyecto">
+          <p class="tipo">Aplicación a la medida</p>
+          <h3>App de ventas para un negocio de la región</h3>
+          <p>Registro de ventas y clientes desde el celular, con la información guardada en línea y lista para revisar el día.</p>
+        </article>
+        <article class="proyecto">
+          <p class="tipo">Sector público</p>
+          <h3>Gestión de información en entidades públicas</h3>
+          <p>Organización de datos y automatización de reportes administrativos, cuidando la reserva de la información.</p>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CTA / CONTACT -->
-<section style="background:var(--navy-dark);padding:6rem 5%;text-align:center;position:relative;overflow:hidden;">
-  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(42,179,163,0.1),transparent 70%);pointer-events:none;"></div>
-  <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;gap:.55rem;margin-bottom:.9rem;position:relative;">
-    <span style="width:22px;height:1.5px;background:rgba(255,255,255,0.3);display:inline-block;"></span>
-    ¿Listo para empezar?
-  </div>
-  <h2 style="color:#fff;max-width:600px;margin:0 auto 1.2rem;font-family:'Raleway',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;position:relative;">
-    Tu negocio merece <em style="font-style:italic;color:#e09040;">datos</em><br>que trabajen para ti
-  </h2>
-  <p style="color:rgba(255,255,255,0.5);font-size:1rem;line-height:1.85;max-width:440px;margin:0 auto 2.5rem;position:relative;">
-    Agenda una sesión gratuita de diagnóstico y descubramos juntos cómo los datos pueden transformar tu operación.
-  </p>
-  <div style="position:relative;">
-    <a href="contacto.html" style="background:#2ab3a3;color:#fff;padding:.88rem 2.5rem;border-radius:3px;font-size:.9rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:background .2s,transform .15s;">
-      Agenda tu diagnóstico gratuito
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
-</section>
+  <section class="seccion trabajo" id="como-trabajamos">
+    <div class="contenido">
+      <p class="etiqueta">Cómo trabajamos</p>
+      <h2>Cuatro pasos, sin sorpresas</h2>
+      <ol class="pasos">
+        <li class="paso"><h3>Conversamos</h3><p>Nos cuentas qué te quita tiempo o qué no puedes ver en tus datos. Sin costo.</p></li>
+        <li class="paso"><h3>Propuesta</h3><p>Qué se va a hacer, en cuánto tiempo y cuánto cuesta. Por escrito, antes de empezar.</p></li>
+        <li class="paso"><h3>Construcción por partes</h3><p>Ves avances que funcionan desde las primeras semanas y los ajustamos contigo.</p></li>
+        <li class="paso"><h3>Entrega</h3><p>Queda funcionando, explicado y documentado para que lo puedas usar sin depender de nadie.</p></li>
+      </ol>
+      <div class="nota-ia">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+        <div>
+          <b>Con inteligencia artificial, y con criterio</b>
+          <p>La IA acelera la construcción y el análisis: por eso los tiempos y los precios son más bajos. Lo que se entrega
+            se revisa y se prueba antes, y tus datos no se usan para nada distinto de tu proyecto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- FOOTER -->
-<footer style="background:#060d18;padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,0.06);">
-  <p style="margin:0;font-size:0.82rem;color:rgba(255,255,255,0.28);letter-spacing:0.04em;">
-    © 2026 Wajiira Analytics · Todos los derechos reservados
-  </p>
-  <div style="display:flex;gap:2rem;flex-wrap:wrap;">
-    <a href="politica-privacidad.html" style="font-size:0.78rem;color:rgba(255,255,255,0.4);text-decoration:none;letter-spacing:0.03em;transition:color .2s;" onmouseover="this.style.color='#2ab3a3'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
-      Política de Privacidad
-    </a>
-    <a href="pqr.html" style="font-size:0.78rem;color:rgba(255,255,255,0.4);text-decoration:none;letter-spacing:0.03em;transition:color .2s;" onmouseover="this.style.color='#2ab3a3'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
-      PQR · Habeas Data
-    </a>
+  <section class="seccion cierre">
+    <div class="contenido">
+      <h2>¿Tienes algo que te quita tiempo todos los días?</h2>
+      <p class="entrada">Cuéntanos qué es. En una conversación corta te decimos si se puede resolver y cómo.</p>
+      <div class="acciones">
+        <a href="contacto.html" class="boton boton-verde">Escríbenos</a>
+        <a href="https://wa.me/573007664711?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Wajiira%20Analytics." class="boton boton-borde">WhatsApp</a>
+      </div>
+      <p class="cierre-contacto"><a href="mailto:contacto@wajiira-analytics.com">contacto@wajiira-analytics.com</a> · <a href="tel:+573007664711">+57 300 766 4711</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Wajiira Analytics · Fonseca, La Guajira</p>
+  <div>
+    <a href="circulo-de-cuidado/">Círculo de cuidado</a>
+    <a href="politica-privacidad.html">Política de Privacidad</a>
+    <a href="pqr.html">PQR · Habeas Data</a>
   </div>
 </footer>
-   
+<script src="js/menu.js"></script>
+</body>
+</html>

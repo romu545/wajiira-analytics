@@ -2,118 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-  <link rel="apple-touch-icon" href="img/icono.png">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nosotros — Wajiira Analytics</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap');
-  :root{--navy:#1a2744;--navy-dark:#0f1820;--teal:#2ab3a3;--teal-light:#3ecfbf;--orange:#c87c2a;--orange-light:#e09040;--cream:#f7f5f1;--light:#e8e6e1;--muted:#7a8099;--bg:#f9f8f5;}
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden;font-size:18px;}
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:104px;background:rgba(249,248,245,0.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(26,39,68,0.07);}
-  .nav-brand{display:flex;align-items:center;gap:13px;text-decoration:none;}
-  .nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center;}
-  .nav-links a{text-decoration:none;color:var(--navy);font-size:0.95rem;font-weight:400;letter-spacing:0.04em;opacity:0.6;transition:opacity .2s;}
-  .nav-links a:hover,.nav-links a.active{opacity:1;}
-  .nav-cta{background:var(--navy)!important;color:#fff!important;opacity:1!important;padding:.55rem 1.4rem;border-radius:3px;font-weight:500!important;transition:background .2s!important;}
-  .nav-cta:hover{background:var(--teal)!important;}
-  .section-label{font-size:0.68rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.55rem;margin-bottom:.9rem;}
-  .section-label::before{content:'';width:22px;height:1.5px;background:var(--teal);}
-  h2{font-family:'Raleway',sans-serif;font-size:clamp(2rem,3.2vw,2.9rem);font-weight:800;line-height:1.15;letter-spacing:-0.01em;color:var(--navy-dark);max-width:600px;}
-  h2 em{font-style:italic;color:var(--orange);font-weight:700;}
-  .section-body{font-size:1.1rem;line-height:1.85;color:var(--navy);opacity:0.82;font-weight:400;max-width:500px;margin-top:.9rem;}
-  .btn-solid{background:var(--navy);color:#fff;padding:.78rem 1.8rem;border-radius:3px;font-size:.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:background .2s,transform .15s;border:none;cursor:pointer;}
-  .btn-solid:hover{background:var(--teal);transform:translateY(-2px);}
-  .btn-teal{background:var(--teal);color:#fff;padding:.78rem 1.8rem;border-radius:3px;font-size:.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:background .2s,transform .15s;border:none;cursor:pointer;}
-  .btn-teal:hover{background:var(--teal-light);transform:translateY(-2px);}
-  .btn-ghost{background:transparent;color:var(--navy);padding:.78rem 1.8rem;border-radius:3px;font-size:.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid rgba(26,39,68,0.2);transition:border-color .2s,color .2s;}
-  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
-  .btn-outline-w{background:transparent;color:rgba(255,255,255,0.7);padding:.78rem 1.8rem;border-radius:3px;font-size:.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid rgba(255,255,255,0.18);transition:border-color .2s,color .2s;display:inline-flex;align-items:center;gap:.4rem;}
-  .btn-outline-w:hover{border-color:var(--teal);color:var(--teal-light);}
-  .reveal{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease;}
-  .reveal.in{opacity:1;transform:none;}
-  @media(max-width:600px){.nav-links{display:none;}}
-
-  .page-hero{min-height:40vh;display:flex;align-items:center;padding:0 5%;padding-top:104px;background:var(--navy-dark);position:relative;overflow:hidden;}
-  .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(42,179,163,0.12),transparent 70%);}
-  .page-hero-content{position:relative;z-index:1;}
-  .page-hero .section-label{color:rgba(255,255,255,0.4);}
-  .page-hero .section-label::before{background:rgba(255,255,255,0.3);}
-  .page-hero h1{font-family:'Raleway',sans-serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-0.02em;margin-top:.5rem;}
-  .page-hero h1 em{font-style:italic;color:var(--orange-light);}
-  section{padding:5rem 5%;}
-  .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
-  .mv-card{border-radius:12px;padding:2.5rem;position:relative;overflow:hidden;}
-  .mv-card-mision{background:var(--navy-dark);color:#fff;}
-  .mv-card-vision{background:var(--cream);border:1px solid var(--light);}
-  .mv-card::before{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;}
-  .mv-card-mision::before{background:rgba(42,179,163,0.12);}
-  .mv-card-vision::before{background:rgba(200,124,42,0.08);}
-  .mv-label{font-size:0.68rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
-  .mv-card-mision .mv-label{color:var(--teal);}
-  .mv-card-vision .mv-label{color:var(--orange);}
-  .mv-label::before{content:'';width:18px;height:1.5px;}
-  .mv-card-mision .mv-label::before{background:var(--teal);}
-  .mv-card-vision .mv-label::before{background:var(--orange);}
-  .mv-card h3{font-family:'Raleway',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:1rem;line-height:1.2;position:relative;z-index:1;}
-  .mv-card-mision h3{color:#fff;}
-  .mv-card-vision h3{color:var(--navy-dark);}
-  .mv-card p{font-size:1rem;line-height:1.85;font-weight:400;position:relative;z-index:1;}
-  .mv-card-mision p{color:rgba(255,255,255,0.72);}
-  .mv-card-vision p{color:var(--navy);opacity:0.8;}
-  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
-  .why-card{background:#fff;border:1px solid var(--light);border-radius:12px;padding:2rem;transition:border-color .2s,transform .2s;}
-  .why-card:hover{border-color:var(--teal);transform:translateY(-4px);}
-  .why-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;}
-  .why-title{font-family:'Raleway',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.6rem;}
-  .why-desc{font-size:0.95rem;line-height:1.75;color:var(--navy);opacity:0.75;font-weight:400;}
-  .method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;position:relative;}
-  .method-grid::before{content:'';position:absolute;top:22px;left:calc(12.5% + 18px);right:calc(12.5% + 18px);height:1px;background:linear-gradient(90deg,var(--teal),var(--orange));z-index:0;}
-  .method-card{background:#fff;border:1px solid var(--light);border-radius:10px;padding:1.8rem 1.5rem;position:relative;z-index:1;transition:border-color .2s,transform .2s,box-shadow .2s;}
-  .method-card:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 14px 32px rgba(42,179,163,0.1);}
-  .method-n{font-family:'Raleway',sans-serif;font-size:0.7rem;font-weight:800;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--teal);background:var(--teal);}
-  .method-t{font-family:'Raleway',sans-serif;font-size:0.95rem;font-weight:700;color:var(--navy-dark);margin-bottom:.5rem;}
-  .method-d{font-size:0.92rem;line-height:1.75;color:var(--navy);opacity:0.75;font-weight:400;}
-  .cta-banner{background:var(--navy-dark);padding:5rem 5%;text-align:center;position:relative;overflow:hidden;}
-  .cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(42,179,163,0.1),transparent 70%);}
-  .cta-banner h2{color:#fff;max-width:560px;margin:0 auto 1.2rem;position:relative;}
-  .cta-banner h2 em{color:var(--orange-light);}
-  .cta-banner p{color:rgba(255,255,255,0.5);font-size:1rem;max-width:440px;margin:0 auto 2rem;position:relative;}
-  @media(max-width:900px){.mv-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}.method-grid{grid-template-columns:1fr 1fr;}.method-grid::before{display:none;}}
-  @media(max-width:500px){.method-grid{grid-template-columns:1fr;}}
-  /* ── MENÚ CELULAR ── */
-  .nav-toggle { display:none; background:none; border:0; padding:10px; margin-right:-10px; cursor:pointer; color:var(--navy, #1a2744); }
-  .nav-toggle svg { display:block; }
-  .nav-toggle .ico-cerrar, nav.abierto .nav-toggle .ico-menu { display:none; }
-  nav.abierto .nav-toggle .ico-cerrar { display:block; }
-  @media(max-width:600px){
-    .nav-toggle { display:block; }
-    nav.abierto .nav-links {
-      display:flex; flex-direction:column; align-items:stretch; gap:0;
-      position:absolute; top:100%; left:0; right:0;
-      background:#f9f8f5;
-      border-bottom:1px solid rgba(26,39,68,0.1); box-shadow:0 18px 30px rgba(15,24,32,0.08);
-      padding:.5rem 5% 1.2rem;
-    }
-    nav.abierto .nav-links li { border-bottom:1px solid rgba(26,39,68,0.07); }
-    nav.abierto .nav-links li:last-child { border-bottom:0; padding-top:1rem; }
-    nav.abierto .nav-links a { display:block; padding:1rem 0; font-size:1.05rem; opacity:.85; }
-    nav.abierto .nav-links a.nav-cta { text-align:center; padding:.9rem 1.4rem; }
-  }
-</style>
+<meta name="description" content="Wajiira Analytics: datos, automatización y aplicaciones a la medida desde Fonseca, La Guajira.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio.css">
 </head>
 <body>
+
 <nav>
-  <a class="nav-brand" href="index.html">
-    <img src="img/logo.webp" alt="Wajiira Analytics" width="172" height="92" style="height:92px;width:auto;">
-  </a>
+  <a class="nav-brand" href="index.html"><img src="img/logo-menu.webp" alt="Wajiira Analytics" width="280" height="212"></a>
   <ul class="nav-links" id="menu">
     <li><a href="index.html#servicios">Servicios</a></li>
-    <li><a href="nosotros.html">Nosotros</a></li>
-    <li><a href="index.html#proceso">Proceso</a></li>
-    <li><a href="circulo-de-cuidado/">Círculo de cuidado</a></li>
+    <li><a href="index.html#proyectos">Proyectos</a></li>
+    <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
     <li><a href="contacto.html" class="nav-cta">Contáctanos</a></li>
   </ul>
   <button class="nav-toggle" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
@@ -121,141 +27,71 @@
     <svg class="ico-cerrar" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
 </nav>
-<script>
-(function () {
-  var nav = document.querySelector('nav'), boton = nav.querySelector('.nav-toggle');
-  function poner(abierto) {
-    nav.classList.toggle('abierto', abierto);
-    boton.setAttribute('aria-expanded', abierto);
-    boton.setAttribute('aria-label', abierto ? 'Cerrar el menú' : 'Abrir el menú');
-  }
-  boton.addEventListener('click', function () { poner(!nav.classList.contains('abierto')); });
-  nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { poner(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') poner(false); });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) poner(false); });
-})();
-</script>
 
-
-<section class="page-hero">
-  <div class="page-hero-content">
-    <div class="section-label">Quiénes somos</div>
-    <h1>Datos, estrategia<br>y <em>propósito.</em></h1>
-  </div>
-</section>
-
-<!-- MISIÓN Y VISIÓN -->
-<section style="background:var(--bg);">
-  <div class="section-label reveal">Nuestra razón de ser</div>
-  <h2 class="reveal">Misión & <em>Visión</em></h2>
-  <div class="mv-grid reveal">
-    <div class="mv-card mv-card-mision">
-      <div class="mv-label">Misión</div>
-      <h3>Claridad estratégica a partir de tus datos</h3>
-      <p>Transformar la complejidad de los datos en claridad estratégica para nuestros clientes en La Guajira y toda Colombia. Diseñamos soluciones de automatización e inteligencia de negocios que simplifican la operación diaria y potencian el crecimiento sostenible.</p>
+<main>
+  <section class="cabecera">
+    <div class="contenido">
+      <p class="etiqueta">Nosotros</p>
+      <h1>Datos y tecnología para los negocios <span>de la región.</span></h1>
+      <p class="entrada">Wajiira Analytics nació en Fonseca, La Guajira, con una idea sencilla: que un negocio pequeño también pueda
+        trabajar con sus datos y dejar de hacer a mano lo que una herramienta puede hacer sola.</p>
     </div>
-    <div class="mv-card mv-card-vision">
-      <div class="mv-label">Visión</div>
-      <h3>Referentes regionales para 2030</h3>
-      <p>Para el año 2030, ser el referente principal en consultoría de datos y desarrollo full-stack en la región, reconocidos por integrar arquitecturas robustas con interfaces intuitivas que facilitan la toma de decisiones en tiempo real.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- POR QUÉ ELEGIRNOS -->
-<section style="background:var(--cream);">
-  <div class="section-label reveal">Nuestra diferencia</div>
-  <h2 class="reveal">¿Por qué elegir <em>Wajiira</em> Analytics?</h2>
-  <div class="why-grid reveal">
-    <div class="why-card">
-      <div class="why-icon" style="background:rgba(42,179,163,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+  <section class="seccion">
+    <div class="contenido dos-columnas">
+      <div class="texto-largo">
+        <p class="etiqueta">Qué hacemos</p>
+        <h2>Soluciones concretas, del tamaño de tu problema</h2>
+        <p>Muchos negocios y entidades tienen su información repartida en hojas de cálculo, cuadernos y chats. Reunirla,
+          entenderla y tomar decisiones con ella cuesta tiempo que casi nunca sobra.</p>
+        <p>En Wajiira Analytics convertimos eso en algo que se usa todos los días: un tablero que muestra cómo va el negocio,
+          una tarea que antes tomaba horas y ahora se hace sola, o una aplicación hecha a la medida de cómo trabajas.</p>
+        <p>Usamos inteligencia artificial para construir y analizar más rápido. Eso nos permite ofrecer precios al alcance de
+          empresas pequeñas sin dejar de revisar y probar cada entrega.</p>
+        <p>El nombre viene de La Guajira, y de ahí sale el trabajo: con atención cercana y en remoto para cualquier parte de Colombia.</p>
       </div>
-      <div class="why-title">Experiencia Técnica Multidisciplinaria</div>
-      <p class="why-desc">Dominio avanzado en Python, R y SQL para el manejo y análisis de grandes volúmenes de datos con precisión y eficiencia.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon" style="background:rgba(200,124,42,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c87c2a" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div class="valores">
+        <article class="valor">
+          <h3>Claro desde el principio</h3>
+          <p>Antes de empezar sabes qué se va a entregar, en cuánto tiempo y cuánto cuesta.</p>
+        </article>
+        <article class="valor">
+          <h3>Honestos con el alcance</h3>
+          <p>Si algo no tiene sentido para tu caso, o no lo podemos hacer bien, te lo decimos.</p>
+        </article>
+        <article class="valor">
+          <h3>Tus datos, protegidos</h3>
+          <p>Se usan solo para tu proyecto y se tratan según la Ley 1581 de 2012. <a href="politica-privacidad.html">Ver la política</a>.</p>
+        </article>
+        <article class="valor">
+          <h3>Que quede funcionando</h3>
+          <p>Entregamos con explicación y documentación, para que puedas usarlo sin depender de nadie.</p>
+        </article>
       </div>
-      <div class="why-title">Tecnología de Vanguardia</div>
-      <p class="why-desc">Implementación de arquitecturas modernas con FastAPI y React que garantizan velocidad, seguridad y escalabilidad en cada solución.</p>
     </div>
-    <div class="why-card">
-      <div class="why-icon" style="background:rgba(42,179,163,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2ab3a3" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+  </section>
+
+  <section class="seccion cierre">
+    <div class="contenido">
+      <h2>¿Hablamos de tu proyecto?</h2>
+      <p class="entrada">La primera conversación no tiene costo.</p>
+      <div class="acciones">
+        <a href="contacto.html" class="boton boton-verde">Escríbenos</a>
+        <a href="https://wa.me/573007664711?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Wajiira%20Analytics." class="boton boton-borde">WhatsApp</a>
       </div>
-      <div class="why-title">Estabilidad y Confianza</div>
-      <p class="why-desc">Soluciones robustas y estables que requieren configuración mínima por parte del cliente. Simplicidad sin sacrificar potencia.</p>
     </div>
-    <div class="why-card">
-      <div class="why-icon" style="background:rgba(200,124,42,0.1);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c87c2a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-      </div>
-      <div class="why-title">Personalización Total</div>
-      <p class="why-desc">Cada dashboard y cada aplicación se diseña específicamente para las necesidades de tu sector, sin plantillas genéricas.</p>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- METODOLOGÍA -->
-<section style="background:var(--bg);">
-  <div class="section-label reveal">Cómo trabajamos</div>
-  <h2 class="reveal">Nuestra <em>metodología</em></h2>
-  <p class="section-body reveal">Un proceso claro, en cuatro etapas, diseñado para llevar tus datos desde el caos hasta la claridad.</p>
-  <div class="method-grid reveal">
-    <div class="method-card">
-      <div class="method-n">01</div>
-      <div class="method-t">Diagnóstico</div>
-      <p class="method-d">Auditamos el estado actual de tu información, identificamos fuentes, problemas y oportunidades de mejora inmediata.</p>
-    </div>
-    <div class="method-card">
-      <div class="method-n" style="background:var(--orange);box-shadow:0 0 0 2px var(--orange);">02</div>
-      <div class="method-t">Tratamiento</div>
-      <p class="method-d">Consolidamos y limpiamos las bases de datos para asegurar su integridad, consistencia y confiabilidad.</p>
-    </div>
-    <div class="method-card">
-      <div class="method-n">03</div>
-      <div class="method-t">Visualización</div>
-      <p class="method-d">Creamos reportes y dashboards que comunican con claridad, permitiendo tomar decisiones con información real y actualizada.</p>
-    </div>
-    <div class="method-card">
-      <div class="method-n" style="background:var(--orange);box-shadow:0 0 0 2px var(--orange);">04</div>
-      <div class="method-t">Optimización</div>
-      <p class="method-d">Desarrollamos aplicaciones para automatizar lo que antes era manual, liberando tiempo y reduciendo errores operativos.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CTA BANNER -->
-<div class="cta-banner">
-  <h2 class="reveal">¿Listo para transformar<br>tu operación con <em>datos?</em></h2>
-  <p class="reveal">Agenda tu sesión gratuita de diagnóstico hoy.</p>
-  <div style="position:relative;">
-    <a href="contacto.html" class="btn-teal">Contáctanos ahora
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
-</div>
-
-<footer style="background:#060d18;padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,0.06);">
-  <p style="margin:0;font-size:0.82rem;color:rgba(255,255,255,0.28);letter-spacing:0.04em;">
-    © 2026 Wajiira Analytics · Todos los derechos reservados
-  </p>
-  <div style="display:flex;gap:2rem;flex-wrap:wrap;">
-    <a href="politica-privacidad.html" style="font-size:0.78rem;color:rgba(255,255,255,0.4);text-decoration:none;letter-spacing:0.03em;transition:color .2s;" onmouseover="this.style.color='#2ab3a3'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
-      Política de Privacidad
-    </a>
-    <a href="pqr.html" style="font-size:0.78rem;color:rgba(255,255,255,0.4);text-decoration:none;letter-spacing:0.03em;transition:color .2s;" onmouseover="this.style.color='#2ab3a3'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
-      PQR · Habeas Data
-    </a>
+<footer>
+  <p>© 2026 Wajiira Analytics · Fonseca, La Guajira</p>
+  <div>
+    <a href="circulo-de-cuidado/">Círculo de cuidado</a>
+    <a href="politica-privacidad.html">Política de Privacidad</a>
+    <a href="pqr.html">PQR · Habeas Data</a>
   </div>
 </footer>
-<script>
-  const els = document.querySelectorAll('.reveal');
-  els.forEach(el => el.classList.add('in'));
-  const io = new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0.1});
-  els.forEach(el=>io.observe(el));
-</script>
+<script src="js/menu.js"></script>
 </body>
 </html>
