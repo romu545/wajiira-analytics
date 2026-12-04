@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- El círculo de cuidado: cuatro tramos (cada uno, alguien de la familia en su turno) alrededor de un corazón. -->
+  <rect width="128" height="128" fill="#f5f7f2"/>
+  <g transform="translate(26 26) scale(1.1875)">
+    <path d="M32 8 A24 24 0 0 1 52.8 20" fill="none" stroke="#247256" stroke-width="7" stroke-linecap="round"/>
+    <path d="M55 30 A24 24 0 0 1 41 54" fill="none" stroke="#e0a915" stroke-width="7" stroke-linecap="round"/>
+    <path d="M30 55.9 A24 24 0 0 1 9.5 37" fill="none" stroke="#d9785f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M9.2 26.5 A24 24 0 0 1 20.5 12" fill="none" stroke="#2f4f86" stroke-width="7" stroke-linecap="round"/>
+    <path d="M32 40 C24 34 22 30 25 27 C27.5 24.5 30.5 25.5 32 28 C33.5 25.5 36.5 24.5 39 27 C42 30 40 34 32 40 Z" fill="#247256"/>
+  </g>
+</svg>
