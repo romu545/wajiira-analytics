@@ -48,13 +48,13 @@
   </header>
 
   <h1>Política de privacidad</h1>
-  <p class="vigencia">Vigente desde el 4 de diciembre de 2026.</p>
+  <p class="vigencia">Vigente desde el 6 de diciembre de 2026.</p>
 
   <section class="resumen" aria-labelledby="resumen">
     <h2 id="resumen">En pocas palabras</h2>
     <ul>
       <li>Guardamos lo que tu familia anota en la app para que todos lo vean a tiempo: citas, avisos, turnos, gastos y la ficha médica.</li>
-      <li>Lo más delicado (la ficha médica, lo que dijo el médico, qué cita es y dónde, los mensajes) se cifra en tu celular antes de salir: ni nosotros ni el servidor lo podemos leer.</li>
+      <li>Lo de salud (la ficha médica y lo que dijo el médico) se cifra en tu celular antes de salir: ni nosotros ni el servidor lo podemos leer. Lo demás (citas, avisos, lo que falta, gastos) se guarda protegido con reglas de acceso: solo lo ve tu familia según el papel de cada quien.</li>
       <li>No vendemos tus datos, no mostramos publicidad y no usamos herramientas de seguimiento.</li>
       <li>Puedes ver, corregir y borrar lo tuyo, y borrar tu cuenta cuando quieras.</li>
     </ul>
@@ -81,7 +81,6 @@
     <p><b>Rafael Mendoza Ureche</b>, que trabaja con el nombre comercial <b>Wajiira Analytics</b>, es responsable del tratamiento de los datos de Círculo de cuidado, según la Ley 1581 de 2012 de Colombia y sus decretos reglamentarios.</p>
     <ul>
       <li>Correo: <a href="mailto:circulodecuidado@wajiira-analytics.com">circulodecuidado@wajiira-analytics.com</a></li>
-      <li>Identificación: C.C. 1082921309</li>
       <li>Domicilio: Calle 13 # 17 - 66, Fonseca, La Guajira, Colombia</li>
       <li>Teléfono: +57 300 766 4711</li>
     </ul>
@@ -97,11 +96,10 @@
           <tr><td>Tu nombre y tu código de invitación</td><td>Que tu familia sepa quién anotó qué, y que te puedan invitar.</td><td>Sí.</td></tr>
           <tr><td>Nombre de la persona que cuidan y en qué círculo está cada quien (con su papel: familiar, cuidadora…)</td><td>Organizar quién ve y hace qué.</td><td>Sí.</td></tr>
           <tr><td>Ficha médica, medicamentos, alergias y lo que dijo el médico en cada cita</td><td>Tenerlos a mano en una urgencia o en la consulta.</td><td><b>No</b>: van cifrados.</td></tr>
-          <tr><td>Citas: qué cita es y dónde</td><td>Recordarla y saber quién acompaña.</td><td><b>No</b>: van cifrados.</td></tr>
-          <tr><td>Citas: fecha, hora y quién acompaña</td><td>Ordenarlas y enviar recordatorios.</td><td>Sí.</td></tr>
-          <tr><td>Mensajes de los avisos, lo que falta comprar, descripciones de gastos y notas de pagos</td><td>Coordinar a la familia.</td><td><b>No</b>: van cifrados.</td></tr>
+          <tr><td>Citas: qué cita es, dónde, fecha, hora y quién acompaña</td><td>Recordarla, ordenarlas y enviar recordatorios.</td><td>Sí.</td></tr>
+          <tr><td>Mensajes de los avisos, lo que falta comprar, descripciones de gastos y notas de pagos</td><td>Coordinar a la familia.</td><td>Sí.</td></tr>
           <tr><td>Turnos, cambios de turno y su motivo</td><td>Saber quién está con la persona y quién cubre.</td><td>Sí.</td></tr>
-          <tr><td>Valores de dinero, rubros, cuotas y pagos a cuidadoras</td><td>Llevar las cuentas comunes.</td><td>Sí (los valores, no las descripciones).</td></tr>
+          <tr><td>Valores de dinero, rubros, cuotas y pagos a cuidadoras</td><td>Llevar las cuentas comunes.</td><td>Sí.</td></tr>
           <tr><td>Autorizaciones para ver la ficha (a quién, para qué)</td><td>Dejar constancia de quién puede ver los datos de salud.</td><td>Sí.</td></tr>
           <tr><td>Llaves públicas de tus celulares y un respaldo cifrado de tus llaves</td><td>Que tus celulares abran lo cifrado, y no perderlo al cambiar de celular.</td><td>Solo lo público. El respaldo va cifrado con tu contraseña.</td></tr>
           <tr><td>Identificador de notificaciones del celular</td><td>Avisarte cuando alguien de la familia necesita ayuda.</td><td>Sí.</td></tr>
@@ -122,11 +120,12 @@
   <section aria-labelledby="proteccion">
     <h2 id="proteccion">4. Cómo los protegemos</h2>
     <ul>
-      <li><b>Cifrado en el celular:</b> los datos más delicados se cifran en tu celular (AES de 256 bits) antes de enviarse. Las llaves están solo en los celulares de quienes tienen derecho a verlos, nunca en el servidor.</li>
+      <li><b>Cifrado en el celular para lo de salud:</b> la ficha médica y lo que dijo el médico se cifran en tu celular (AES de 256 bits) antes de enviarse. Las llaves están solo en los celulares de quienes tienen derecho a verlos, nunca en el servidor.</li>
+      <li><b>Lo demás, cifrado en el servidor:</b> citas, avisos, lo que falta y las cuentas se guardan en discos cifrados del proveedor (Supabase).</li>
       <li><b>Llaves en el almacén seguro de Android</b> y respaldo protegido con tu contraseña, para que cambiar de celular no signifique perder lo anotado.</li>
       <li><b>Reglas de acceso en la base de datos:</b> cada persona solo puede leer y cambiar lo que le corresponde según su papel en el círculo, aunque alguien intentara saltarse la app.</li>
       <li><b>Conexiones cifradas</b> (HTTPS) entre la app y el servidor.</li>
-      <li>Si alguien sale del círculo o pierde un permiso, las llaves cambian solas y no puede leer lo que se anote después.</li>
+      <li>Si alguien sale del círculo o pierde el permiso de la ficha, deja de ver lo del círculo, y la llave de salud cambia sola: no puede leer lo que se anote después.</li>
     </ul>
     <p>Ningún sistema es perfecto. Si llegara a pasar algo que ponga en riesgo tus datos, te avisaremos y lo informaremos a la autoridad como manda la ley.</p>
   </section>
@@ -138,7 +137,7 @@
       <li><b>Proveedores que nos prestan el servicio</b>, que solo guardan o transportan los datos por encargo nuestro y no los usan para nada más:
         <ul>
           <li><b>Supabase</b>: base de datos y cuentas.</li>
-          <li><b>Google Firebase Cloud Messaging</b>: entrega las notificaciones de los avisos. Una notificación lleva el nombre de la persona cuidada y de quien avisó, nunca el mensaje.</li>
+          <li><b>Google Firebase Cloud Messaging</b>: entrega las notificaciones de los avisos. Una notificación lleva el nombre de la persona cuidada y de quien avisó o anotó algo, nunca el mensaje ni lo que falta.</li>
         </ul>
       </li>
       <li><b>Google Calendar</b>, solo si tú tocas «Agregar a mi calendario»: la cita pasa a tu calendario de Google y desde ahí la trata Google con su propia política.</li>
@@ -148,7 +147,7 @@
 
   <section aria-labelledby="exterior">
     <h2 id="exterior">6. Dónde se guardan</h2>
-    <p>Los servidores de Supabase están en Estados Unidos (Virginia), y Google Firebase opera en varios países. Al usar la app autorizas esa transferencia internacional. Lo cifrado viaja y se guarda cifrado, así que allá tampoco se puede leer.</p>
+    <p>Los servidores de Supabase están en Estados Unidos (Virginia), y Google Firebase opera en varios países. Al usar la app autorizas esa transferencia internacional. Lo de salud viaja y se guarda cifrado desde tu celular, así que allá tampoco se puede leer.</p>
     <p>Tu celular también guarda una copia de los datos de tus círculos para que la app funcione sin internet.</p>
   </section>
 
@@ -194,7 +193,7 @@
   </section>
 
   <footer>
-    Círculo de cuidado · Wajiira Analytics · <a href="mailto:circulodecuidado@wajiira-analytics.com">circulodecuidado@wajiira-analytics.com</a> · <a href="borrar-cuenta.html">Borrar tu cuenta</a>
+    Círculo de cuidado · Wajiira Analytics · <a href="mailto:circulodecuidado@wajiira-analytics.com">circulodecuidado@wajiira-analytics.com</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="borrar-cuenta.html">Borrar tu cuenta</a>
   </footer>
 </main>
 </body>
